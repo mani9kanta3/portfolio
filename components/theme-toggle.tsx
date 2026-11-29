@@ -1,41 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { THEME_EVENT, getTheme, toggleTheme, type Theme } from "@/lib/theme";
+import { MoonIcon, SunIcon } from "./icons";
 
 /**
- * Reads the theme the inline script in layout.tsx already applied, so the
- * button label matches what is on screen from the first render.
+ * Icon button. Reads the theme the inline script in layout.tsx already set,
+ * and listens for changes made by the palette, the terminal or the "t" key.
  */
+function subscribe(cb: () => void) {
+  window.addEventListener(THEME_EVENT, cb);
+  return () => window.removeEventListener(THEME_EVENT, cb);
+}
+
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
-  const [ready, setReady] = useState(false);
+  const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, () => null);
 
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-    setReady(true);
-  }, []);
-
-  function toggle() {
-    const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    document.documentElement.style.colorScheme = next ? "dark" : "light";
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {
-      // Private mode or blocked storage — the toggle still works for this visit.
-    }
-  }
+  const dark = theme === "dark";
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-label={`Switch to ${dark ? "light" : "dark"} theme`}
-      className="label border-2 border-edge px-3 py-2 text-muted transition-colors hover:border-accent hover:text-accent"
+      onClick={() => toggleTheme()}
+      aria-label={theme ? `Switch to ${dark ? "light" : "dark"} theme` : "Toggle theme"}
+      title="Toggle theme (t)"
+      className="grid h-10 w-10 place-items-center border-2 border-edge text-muted transition-colors hover:border-accent hover:text-accent"
     >
-      {/* Render a stable placeholder until mounted so SSR and client agree. */}
-      <span className={ready ? "" : "invisible"}>{dark ? "Light" : "Dark"}</span>
+      <span className={theme ? "" : "invisible"}>
+        {dark ? <SunIcon className="h-[18px] w-[18px]" /> : <MoonIcon className="h-[18px] w-[18px]" />}
+      </span>
     </button>
   );
 }

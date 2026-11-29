@@ -84,7 +84,7 @@
   html {
     scroll-behavior: smooth;
     /* Offset anchor jumps so the sticky header never covers a section heading. */
-    scroll-padding-top: 76px;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -180,4 +180,102 @@
     line-height: 0.92;
     text-wrap: pretty;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Interactive layer
+--------------------------------------------------------------------------- */
+
+/* Room for the fixed status bar, which only shows from md up. */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 32px;
+  }
+}
+
+/* Scroll reveal, done in CSS with a view timeline, so there is no JavaScript
+   and no layout shift. Browsers without support simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: mk-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes mk-reveal {
+  from {
+    opacity: 0.001;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Each replay step slides in as it is revealed. */
+.replay-step {
+  animation: mk-step 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes mk-step {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+/* Project title morph between the work list and its case study. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: mk-via-blur;
+}
+@keyframes mk-via-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+/* Konami debug mode: outline every layout block and print its size. */
+.debug header,
+.debug main > section,
+.debug main > div,
+.debug main article,
+.debug footer,
+.debug figure {
+  outline: 1px dashed var(--accent);
+  outline-offset: -1px;
+}
+.debug main > section,
+.debug main > div,
+.debug main article,
+.debug figure,
+.debug footer {
+  position: relative;
+}
+.debug [data-debug-size]::after {
+  content: attr(data-debug-size);
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 60;
+  padding: 1px 5px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 10px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  pointer-events: none;
+}
+.debug .grid-paper {
+  background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  opacity: 0.25;
+}
+
+/* Native details marker off for the citation popovers. */
+.cite > summary::-webkit-details-marker {
+  display: none;
 }

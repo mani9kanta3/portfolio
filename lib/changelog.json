@@ -1,0 +1,99 @@
+[
+  {
+    "sha": "a22ec2c27d1dbe1a57078688f2fde1d457c3df96",
+    "date": "2026-09-05T10:45:50+05:30",
+    "subject": "Cover all three projects in the hero and the stat band",
+    "body": [
+      "The hero named only two projects and the stat band drew both its AI numbers from the Scholarship Assistant, so the SQL agent was invisible above the fold despite leading the work section.",
+      "Hero now names all three in the same clipped rhythm. The stat band trades the groundedness figure for zero unsafe queries reaching the database, which is a hard guarantee rather than a score and covers the agent. The remaining three still span retrieval, ML and the analyst work, so no project is represented twice."
+    ]
+  },
+  {
+    "sha": "b5ecfb35257769146e688022f7359ecebf517b23",
+    "date": "2026-09-05T10:29:33+05:30",
+    "subject": "SQL Analyst Agent is deployed; give it the lead slot",
+    "body": [
+      "Live demo on Vercel, API in Docker on Render, Postgres on Neon rather than Render because its free tier expires. Verified all of it before linking: the demo answers questions, /api/health returns read-only confirmed, tracing authenticated, query log writable and no schema drift, and /api/eval/latest reports 0.767 execution accuracy, matching the figures already on the case study.",
+      "Moved to the front of the work section now that it has a working demo. It is the most technically distinctive project and leads on the keywords the market is actually asking for."
+    ]
+  },
+  {
+    "sha": "58380bfec464d3703a3e95ed0175a9d4179e1fc0",
+    "date": "2026-09-03T15:07:48+05:30",
+    "subject": "Add the SQL Analyst Agent, repo only for now",
+    "body": [
+      "Written from the repo README. No live link, because it is not deployed; the status says so and a note explains it runs locally, as a CLI, and as an MCP server over stdio.",
+      "The evaluation table carries the real result, not a flattering read of it: execution accuracy 73.3% to 76.7%, which is one question on a 30-question set. The next-steps list opens by saying that gap is inside the binomial spread and therefore not statistically significant, and that the eval set is not independent because he wrote both it and the schema. Those admissions are the most credible thing on the page and they stay.",
+      "What is solid gets the metrics band instead: 118 tests, zero unsafe queries reaching the database, 12 SQLSTATE repair strategies, and a three-credential least-privilege split.",
+      "The diagram draws the graph as a cycle, since the failure path back into generation is the whole point, with the safety layers alongside it.",
+      "AI stack row now lists LangGraph, MCP, Groq and RAGAS."
+    ]
+  },
+  {
+    "sha": "545934520aaa8d4d9dbcfda48ae7707d6f7cdb8f",
+    "date": "2026-08-28T17:40:37+05:30",
+    "subject": "Update phone number and add HTML/CSS to the front end stack",
+    "body": [
+      "New number is +91 99595 40601, matching the master resumes. The front end row previously started at React, which understated the fundamentals."
+    ]
+  },
+  {
+    "sha": "8db4b001734aefb92e937a59257cf6d5c958e1a7",
+    "date": "2026-08-28T16:53:39+05:30",
+    "subject": "Correct CGPA to 7.98",
+    "body": [
+      "The 8.0 was rounded. 7.98 is the actual figure, and it now matches the master resumes."
+    ]
+  },
+  {
+    "sha": "484363bf60755bab9ee682084600af0a8934a551",
+    "date": "2026-08-24T23:56:46+05:30",
+    "subject": "Add Anvil Hardware, with a themed architecture diagram",
+    "body": [
+      "The case study is written from the repo README: the READ COMMITTED race, sorted lock ordering, the atomic rollback, and the F() expression on goods receipt. Verification rows record what each technique prevents.",
+      "The architecture diagram is inline SVG painted from the site's CSS variables rather than hard-coded hex, so it repaints with the theme toggle instead of sitting on a white slab. It keeps a 720px min-width and scrolls inside its own container on phones, since shrinking it to 375px makes the labels unreadable.",
+      "Diagrams are keyed off a `diagram` field on the project and resolved through a registry in the case study page, so data stays data.",
+      "Demo credentials render in mono with normal-case: the .label class uppercases, which turned demo1234 into DEMO1234 and would have sent anyone trying the demo to a failed login. The live link also carries a note about the free tier's 50 second cold start.",
+      "Stack section now lists Django, DRF, JWT and row locking."
+    ]
+  },
+  {
+    "sha": "4ed2e89cfa87d089ab3547fc525a97d7bcefe5af",
+    "date": "2026-08-23T00:01:04+05:30",
+    "subject": "Add sitemap, robots and a real README for deploy",
+    "body": [
+      "Sitemap is generated from the project list, so a new project lands in it automatically. README documents the Windows shim workaround, the design token trap, and how to add a project."
+    ]
+  },
+  {
+    "sha": "ff682369e94830d9f865f04b405606ce5265217d",
+    "date": "2026-08-22T23:56:53+05:30",
+    "subject": "Rewrite hero copy, restore the artboard's oval portrait",
+    "body": [
+      "Hero is shorter and in plainer English. Em dashes removed from all prose across the site; the ones left are structural labels drawn from the artboards (\"01 - Selected work\", date ranges, the bullet glyph), which are typography rather than writing.",
+      "The portrait now matches the design instead of my earlier flat rectangle: a 1:1.3 oval at 60% width, layered over the floating accent oval on 64px grid paper, with the artboard's 9s drift. Grayscale is dropped, so the photo shows in its original colour. The design system's grayscale rule covers content photography, not this portrait.",
+      "Also adds the hero's GitHub and LinkedIn links, which the port missed."
+    ]
+  },
+  {
+    "sha": "8c6d9ad38552882d94b89e7a817d528aedae949c",
+    "date": "2026-08-22T23:42:02+05:30",
+    "subject": "Write the MediCare HMS case study and correct social links",
+    "body": [
+      "The repo README now documents the project properly, so the placeholder is replaced with real content: the HTML/Bootstrap-to-React refactor as the framing problem, the useFetch/useDebounce hooks, and the routing and access-control work. Metrics are counted from the README's own route and breakpoint tables — nothing invented.",
+      "Tracked as \"front-end\" rather than \"full-stack\" for now. The backend is planned but does not exist, and the badge should not claim it. Flip the track when Flask/Django lands.",
+      "Deployment and next-steps copy state the current limitations plainly: local JSON instead of a database, localStorage flag instead of real auth."
+    ]
+  },
+  {
+    "sha": "70442a194a7364991142d78104a72e0b3fcd4553",
+    "date": "2026-08-22T17:14:36+05:30",
+    "subject": "Scaffold portfolio and port the Claude Design system",
+    "body": [
+      "Next.js 16 + React 19 + Tailwind 4 + TypeScript.",
+      "Design tokens are taken from the inline :root blocks in the .dc.html artboards rather than the bundled _ds Modernist stylesheet, which documents a red palette the artboards deliberately override. The light and dark artboards are structurally identical, so both themes are one component tree over two token sets.",
+      "Projects live in lib/projects.ts with a track tag, so adding a project is a data edit and never a layout change.",
+      "npm scripts invoke next/tsc/eslint through node directly because the ampersand in the \"Full Stack & AI\" path breaks npm's Windows .cmd shims."
+    ]
+  }
+]

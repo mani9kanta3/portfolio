@@ -1,6 +1,11 @@
-const LINKS = [
-  { href: "https://github.com/Mani9kanta3", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/manikanta3/", label: "LinkedIn" },
+import Link from "next/link";
+import { CONTACT } from "@/lib/profile";
+import { GithubIcon, LinkedinIcon } from "./icons";
+
+const SITE_LINKS = [
+  { href: "/changelog", label: "Changelog" },
+  { href: "/colophon", label: "Colophon" },
+  { href: "/humans.txt", label: "humans.txt" },
 ];
 
 export function SiteFooter() {
@@ -10,32 +15,49 @@ export function SiteFooter() {
         <div>
           <div className="label mb-3 text-muted">Email</div>
           <a
-            href="mailto:pudimanikanta3@gmail.com"
+            href={`mailto:${CONTACT.email}`}
             className="block text-lg font-semibold transition-colors hover:text-accent"
           >
-            pudimanikanta3@gmail.com
+            {CONTACT.email}
           </a>
           <div className="label mb-3 mt-6 text-muted">Phone</div>
           <a
-            href="tel:+919959540601"
+            href={CONTACT.phoneHref}
             className="block text-lg font-semibold transition-colors hover:text-accent"
           >
-            +91 99595 40601
+            {CONTACT.phone}
           </a>
         </div>
 
-        <div className="md:text-right">
-          <ul className="flex gap-6 md:justify-end">
-            {LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label text-ink transition-colors hover:text-accent"
-                >
-                  {link.label}
-                </a>
+        <div className="flex flex-col gap-6 md:items-end">
+          <ul className="flex gap-3">
+            <li>
+              <a
+                href={CONTACT.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label flex items-center gap-2 border-2 border-edge px-3 py-2.5 text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <GithubIcon /> GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={CONTACT.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label flex items-center gap-2 border-2 border-edge px-3 py-2.5 text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <LinkedinIcon /> LinkedIn
+              </a>
+            </li>
+          </ul>
+          <ul className="flex gap-6">
+            {SITE_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="label text-muted transition-colors hover:text-accent">
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -43,8 +65,9 @@ export function SiteFooter() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t-2 border-edge pt-6">
-        <span className="label text-muted">
-          Manikanta Pudi — Hyderabad, Telangana
+        <span className="label text-muted">Manikanta Pudi, {CONTACT.city}</span>
+        <span className="label hidden text-muted md:inline">
+          Press <kbd className="font-mono">?</kbd> for keyboard shortcuts
         </span>
         <span className="label text-muted">manikanta.tech</span>
       </div>

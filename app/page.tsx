@@ -1,97 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionHead } from "@/components/section-head";
-import { VISIBLE_PROJECTS, TRACK_LABEL } from "@/lib/projects";
+import { Cite } from "@/components/cite";
+import { CountUp } from "@/components/count-up";
+import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, MailIcon } from "@/components/icons";
+import { FEATURED_PROJECTS, MORE_PROJECTS, TRACK_LABEL } from "@/lib/projects";
+import {
+  ABOUT,
+  CONTACT,
+  CREDENTIALS,
+  EXPERIENCE,
+  HEADLINE_STATS,
+  RESUMES,
+  STACK,
+} from "@/lib/profile";
 
-const HEADLINE_STATS = [
-  { value: "0", label: "Unsafe queries reached the database", accent: true },
-  { value: "0.92", label: "Threshold accuracy, up from 0.83" },
-  { value: "0.97", suffix: "+", label: "R², suitability model" },
-  { value: "6.7M", suffix: "+", label: "Records analysed" },
-];
-
-const EXPERIENCE = [
-  {
-    dates: "Dec 2025 — Feb 2026",
-    location: "Remote, India",
-    role: "Data Science Intern",
-    company: "Infosys Springboard",
-    bullets: [
-      "Built an AI packaging recommendation engine across 25 materials and 13 categories, returning ranked suitability, cost and CO₂ predictions in real time.",
-      "Trained Random Forest and XGBoost on 2,275 samples with 15 engineered features, reaching 0.97+ R² suitability and 0.98+ R² CO₂ estimation.",
-      "Served the models through a Flask REST API with joblib model loading, deployed on Render with managed PostgreSQL.",
-    ],
-  },
-  {
-    dates: "Jan 2025 — Jun 2025",
-    location: "Hyderabad, India",
-    role: "Data Analyst Intern",
-    company: "Techmatrics Solution",
-    bullets: [
-      "Analysed 6.7M+ retail transactions and showed that 20% discounting cut net revenue despite higher volume, and delivered that as a pricing recommendation.",
-      "Wrote multi-table JOINs, CTEs and window functions against PostgreSQL, cutting query time and removing manual prep from recurring reports.",
-      "Built Tableau dashboards on revenue by category, customer segment and region, plus reusable Python cleaning and validation functions.",
-    ],
-  },
-];
-
-const STACK = [
-  {
-    group: "Languages & core",
-    items:
-      "Python · SQL · JavaScript · Data Structures & Algorithms · OOP · REST API design · System design basics · Statistics & probability",
-  },
-  {
-    group: "AI & LLM",
-    items:
-      "LangChain · LangGraph · MCP · Google Gemini · Groq · ChromaDB · Langfuse · RAGAS · Hybrid retrieval · Cross-encoder reranking · Retrieval evaluation",
-  },
-  {
-    group: "ML & data",
-    items:
-      "PyTorch · scikit-learn · XGBoost · Pandas · NumPy · Feature engineering · Tableau",
-  },
-  {
-    group: "Backend",
-    items:
-      "Django · Django REST Framework · FastAPI · Flask · JWT auth · Pydantic · Uvicorn · Middleware & rate limiting · Transactions & row locking · Pytest",
-  },
-  {
-    group: "Front end",
-    items:
-      "HTML5 · CSS3 · React · Vite · Next.js · TypeScript · Tailwind CSS · Bootstrap · Responsive layouts · Streamlit",
-  },
-  {
-    group: "Databases",
-    items:
-      "PostgreSQL · MySQL · SQLAlchemy ORM · Schema design · Query optimisation · ChromaDB",
-  },
-  {
-    group: "DevOps & cloud",
-    items:
-      "Docker · Docker Compose · Git · GitHub Actions · CI/CD · Google Cloud Run · Render · Vercel · Linux",
-  },
-];
-
-const CREDENTIALS = [
-  {
-    title: "Off-Road Terrain Identification using YOLOv8",
-    detail: "Journal of Electrical Systems — publication",
-    date: "Dec 2023",
-  },
-  {
-    title: "NextLeap Data Analyst Fellowship",
-    detail: "Top Fellow recognition",
-    date: "Jul 2025",
-  },
-  {
-    title: "SQL (Intermediate)",
-    detail: "HackerRank certification",
-    date: "Mar 2025",
-  },
-];
+const outlineBtn =
+  "label inline-flex items-center gap-2.5 border-2 border-ink px-[18px] py-[15px] text-ink transition-colors hover:border-accent hover:bg-accent hover:text-on-accent";
 
 export default function Home() {
   return (
@@ -103,8 +31,8 @@ export default function Home() {
             and is dropped entirely on small screens.
         --------------------------------------------------------------- */}
         <section className="grid border-b-2 border-divider lg:grid-cols-[64px_1fr_42%]">
-          <div className="hidden items-end justify-center border-r-2 border-edge pb-11 lg:flex">
-            <span className="label [writing-mode:vertical-rl] rotate-180 tracking-[0.3em] font-semibold text-muted">
+          <div className="hidden items-center justify-center overflow-hidden border-r-2 border-edge lg:flex">
+            <span className="label rotate-180 whitespace-nowrap font-semibold tracking-[0.3em] text-muted [writing-mode:vertical-rl]">
               Hyderabad · India
             </span>
           </div>
@@ -131,96 +59,88 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link
                 href="#work"
-                className="label bg-ink px-[30px] py-[17px] text-bg transition-colors hover:bg-accent"
+                className="label border-2 border-ink bg-ink px-6 py-[15px] text-bg transition-colors hover:border-accent hover:bg-accent"
               >
                 Selected work
               </Link>
-              <Link
-                href="#contact"
-                className="label border-2 border-ink px-[30px] py-[15px] text-ink transition-colors hover:border-accent hover:bg-accent hover:text-on-accent"
-              >
+              <Link href="#contact" className={outlineBtn}>
                 Get in touch
               </Link>
-              <div className="ml-3 flex gap-6">
-                <a
-                  href="https://github.com/Mani9kanta3"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label font-semibold tracking-[0.1em] text-muted transition-colors hover:text-accent"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/manikanta3/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label font-semibold tracking-[0.1em] text-muted transition-colors hover:text-accent"
-                >
-                  LinkedIn
-                </a>
-              </div>
+              <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+                <GithubIcon /> GitHub
+              </a>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+                <LinkedinIcon /> LinkedIn
+              </a>
             </div>
+
+            <p className="label mt-8 hidden text-[10px] font-semibold tracking-[0.16em] text-muted md:block">
+              Press <kbd className="border border-edge px-1 font-mono">/</kbd> for commands, or{" "}
+              <kbd className="border border-edge px-1 font-mono">`</kbd> for a terminal
+            </p>
           </div>
 
-          {/* Portrait: an oval over a floating accent oval on grid paper, as
-              drawn in the artboard. Full colour — the design system's grayscale
-              rule is for content photography, not this portrait. */}
-          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden border-t-2 border-edge lg:min-h-[640px] lg:border-l-2 lg:border-t-0">
+          {/* Portrait: an oval on grid paper with one offset ring. Full colour;
+              the design system's grayscale rule is for content photography,
+              not this portrait. */}
+          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden border-t-2 border-edge pb-14 lg:min-h-[640px] lg:border-l-2 lg:border-t-0">
             <div aria-hidden className="grid-paper absolute inset-0" />
-            <div
-              aria-hidden
-              className="animate-float absolute w-[74%] max-w-[420px] bg-accent"
-              style={{ aspectRatio: "1 / 1.18", borderRadius: "50%" }}
-            />
-            <div
-              className="relative z-[2] w-[60%] max-w-[340px] overflow-hidden"
-              style={{ aspectRatio: "1 / 1.3", borderRadius: "50%" }}
-            >
-              <Image
-                src="/profile-photo.png"
-                alt="Manikanta Pudi"
-                fill
-                priority
-                sizes="(max-width: 1024px) 60vw, 340px"
-                className="object-cover object-top"
+            <div className="relative w-[60%] max-w-[340px]" style={{ aspectRatio: "1 / 1.3" }}>
+              <div
+                aria-hidden
+                className="animate-float absolute -inset-[7%] border-2 border-accent"
+                style={{ borderRadius: "50%", translate: "4% 3%" }}
               />
+              <div className="absolute inset-0 overflow-hidden bg-surface" style={{ borderRadius: "50%" }}>
+                <Image
+                  src="/profile-photo.png"
+                  alt="Manikanta Pudi"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 60vw, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
             <div className="absolute bottom-0 left-0 right-0 z-[3] flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-2 border-divider bg-bg px-5 py-4 sm:px-7">
-              <span className="label tracking-[0.2em] font-semibold text-muted">
+              <span className="label font-semibold tracking-[0.2em] text-muted">
                 B.E. CSE (AI &amp; ML) · 2025
               </span>
-              <span className="label tracking-[0.2em] font-semibold text-accent">
+              <span className="label flex items-center gap-2 font-semibold tracking-[0.2em] text-accent">
+                <span aria-hidden className="inline-block h-2 w-2 animate-pulse bg-accent" />
                 Open to roles
               </span>
             </div>
           </div>
         </section>
 
-        {/* Headline numbers. */}
-        <section className="grid grid-cols-2 border-b-2 border-divider lg:grid-cols-4">
+        {/* Headline numbers. Each one carries its source. */}
+        <section className="grid grid-cols-2 border-b-2 border-divider lg:grid-cols-4" aria-label="Headline numbers">
           {HEADLINE_STATS.map((stat, i) => (
             <div
               key={stat.label}
               className={[
                 "px-5 py-8 sm:px-8 sm:py-[38px]",
-                // Draw the cell rules without leaving a trailing edge.
                 i % 2 === 0 ? "border-r-2 border-edge" : "",
                 i < 2 ? "border-b-2 border-edge lg:border-b-0" : "",
                 "lg:border-b-0 lg:border-r-2 lg:last:border-r-0",
               ].join(" ")}
             >
               <div
-                className={`text-[clamp(34px,5vw,52px)] font-bold leading-none tracking-[-0.04em] ${
+                className={`flex items-baseline text-[clamp(34px,5vw,52px)] font-bold leading-none tracking-[-0.04em] ${
                   stat.accent ? "text-accent" : ""
                 }`}
               >
-                {stat.value}
+                <CountUp value={stat.value} />
                 {stat.suffix && (
-                  <span className="text-3xl">{stat.suffix}</span>
+                  <span className={`ml-0.5 text-[0.5em] tracking-[-0.02em] ${stat.suffix.startsWith("/") ? "text-muted" : ""}`}>
+                    {stat.suffix}
+                  </span>
                 )}
               </div>
-              <div className="label mt-3 font-semibold tracking-[0.16em] text-muted">
-                {stat.label}
+              <div className="mt-3 flex items-start gap-2">
+                <span className="label font-semibold tracking-[0.16em] text-muted">{stat.label}</span>
+                <Cite source={stat.source} align={i % 2 === 1 ? "right" : "left"} />
               </div>
             </div>
           ))}
@@ -228,48 +148,42 @@ export default function Home() {
 
         {/* -------------------------------- Work -------------------------------- */}
         <section id="work" className="border-b-2 border-divider">
-          <SectionHead
-            number="01"
-            kicker="Selected work"
-            title="Systems I built, and what they measure"
-          />
+          <SectionHead number="01" kicker="Selected work" title="Systems I built, and what they measure" />
 
-          {VISIBLE_PROJECTS.map((project) => (
+          {FEATURED_PROJECTS.map((project, idx) => (
             <article
               key={project.slug}
-              className="grid border-t-2 border-edge lg:grid-cols-[1fr_38%]"
+              id={project.slug}
+              data-project
+              className="grid scroll-mt-24 border-t-2 border-edge lg:grid-cols-[1fr_46%]"
             >
-              <div className="px-5 py-10 sm:px-14 sm:py-12">
+              <div className="flex flex-col px-5 py-10 sm:px-14 sm:py-12">
                 <div className="mb-5 flex flex-wrap items-center gap-3">
-                  <span className="label text-accent">{project.kicker}</span>
-                  <span className="label border-2 border-edge px-2 py-1 text-muted">
-                    {TRACK_LABEL[project.track]}
+                  <span className="label font-mono text-muted">
+                    {String(idx + 1).padStart(2, "0")}/{String(FEATURED_PROJECTS.length).padStart(2, "0")}
                   </span>
+                  <span className="label text-accent">{project.kicker}</span>
+                  <span className="label border-2 border-edge px-2 py-1 text-muted">{TRACK_LABEL[project.track]}</span>
                 </div>
 
-                <h3 className="display mb-5 text-[clamp(34px,5vw,56px)]">
-                  {project.title}
-                </h3>
+                <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+                  <h3 className="display mb-5 w-fit text-[clamp(34px,5vw,56px)]">{project.title}</h3>
+                </ViewTransition>
 
-                <p className="mb-7 max-w-[62ch] text-body text-muted">
-                  {project.summary}
-                </p>
+                <p className="mb-7 max-w-[62ch] text-body text-muted">{project.summary}</p>
 
                 <ul className="mb-8 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="label border-2 border-edge px-2.5 py-1.5 font-semibold text-muted"
-                    >
+                    <li key={tag} className="label border-2 border-edge px-2.5 py-1.5 font-semibold text-muted">
                       {tag}
                     </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap items-center gap-6">
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
                   <Link
                     href={`/work/${project.slug}`}
-                    className="label text-accent transition-colors hover:text-accent-hover"
+                    className="label border-2 border-accent bg-accent px-5 py-3 text-on-accent transition-colors hover:border-accent-hover hover:bg-accent-hover"
                   >
                     Read the case study →
                   </Link>
@@ -278,9 +192,9 @@ export default function Home() {
                       href={project.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="label text-muted transition-colors hover:text-accent"
+                      className="label inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
                     >
-                      GitHub
+                      <GithubIcon className="h-3.5 w-3.5" /> Code
                     </a>
                   )}
                   {project.live && (
@@ -288,37 +202,105 @@ export default function Home() {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="label text-muted transition-colors hover:text-accent"
+                      className="label inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
                     >
-                      Live app
+                      Live app <ArrowUpRightIcon className="h-3.5 w-3.5" />
                     </a>
                   )}
                 </div>
               </div>
 
-              {project.cardMetrics.length > 0 && (
-                <div className="grid grid-cols-2 border-t-2 border-edge lg:border-l-2 lg:border-t-0">
-                  {project.cardMetrics.map((metric, i) => (
-                    <div
-                      key={metric.label}
-                      className={[
-                        "px-5 py-7 sm:px-8",
-                        i % 2 === 0 ? "border-r-2 border-edge" : "",
-                        i < 2 ? "border-b-2 border-edge" : "",
-                      ].join(" ")}
-                    >
-                      <div className="text-[clamp(26px,3.4vw,40px)] font-bold leading-none tracking-[-0.04em] text-accent">
-                        {metric.value}
+              <div className="flex flex-col border-t-2 border-edge lg:border-l-2 lg:border-t-0">
+                {project.image && (
+                  <Link
+                    href={`/work/${project.slug}`}
+                    aria-label={`${project.title} case study`}
+                    className="reveal group relative block aspect-[16/10] overflow-hidden border-b-2 border-edge bg-surface"
+                  >
+                    <Image
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 46vw"
+                      className="grayscale-photo object-cover object-top transition-[filter,transform] duration-500 group-hover:scale-[1.02] group-hover:filter-none"
+                    />
+                  </Link>
+                )}
+                {project.cardMetrics.length > 0 && (
+                  <div className="grid flex-1 grid-cols-2">
+                    {project.cardMetrics.map((metric, i) => (
+                      <div
+                        key={metric.label}
+                        className={[
+                          "px-5 py-6 sm:px-8",
+                          i % 2 === 0 ? "border-r-2 border-edge" : "",
+                          i < 2 ? "border-b-2 border-edge" : "",
+                        ].join(" ")}
+                      >
+                        <div
+                          className={`text-[clamp(26px,3.2vw,38px)] font-bold leading-none tracking-[-0.04em] ${
+                            i === 0 ? "text-accent" : "text-ink"
+                          }`}
+                        >
+                          <CountUp value={metric.value} />
+                        </div>
+                        <div className="mt-2.5 flex items-start gap-2">
+                          <span className="label font-semibold tracking-[0.14em] text-muted">{metric.label}</span>
+                          <Cite source={metric.source} align={i % 2 === 1 ? "right" : "left"} />
+                        </div>
                       </div>
-                      <div className="label mt-2.5 font-semibold tracking-[0.16em] text-muted">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
             </article>
           ))}
+
+          {MORE_PROJECTS.length > 0 && (
+            <div className="border-t-2 border-divider">
+              <div className="label px-5 pb-2 pt-8 text-muted sm:px-14">More work</div>
+              {MORE_PROJECTS.map((project) => {
+                const lead = project.cardMetrics[0];
+                return (
+                  <article
+                    key={project.slug}
+                    id={project.slug}
+                    data-project
+                    className="grid scroll-mt-24 items-center gap-x-10 gap-y-4 border-t-2 border-edge px-5 py-7 first-of-type:border-t-0 sm:px-14 md:grid-cols-[1fr_auto]"
+                  >
+                    <div>
+                      <div className="mb-2 flex flex-wrap items-center gap-3">
+                        <span className="label text-accent">{project.kicker}</span>
+                        <span className="label border-2 border-edge px-2 py-0.5 text-muted">
+                          {TRACK_LABEL[project.track]}
+                        </span>
+                      </div>
+                      <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+                        <h3 className="w-fit text-2xl font-bold tracking-[-0.03em]">
+                          <Link href={`/work/${project.slug}`} className="hover:text-accent">
+                            {project.title}
+                          </Link>
+                        </h3>
+                      </ViewTransition>
+                      <p className="mt-2 max-w-[70ch] text-base text-muted">{project.summary.split(". ")[0]}.</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-8 gap-y-3 md:justify-end">
+                      {lead && (
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="text-3xl font-bold leading-none tracking-[-0.04em]">{lead.value}</span>
+                          <span className="label max-w-[16ch] text-[10px] text-muted">{lead.label}</span>
+                          <Cite source={lead.source} align="right" />
+                        </div>
+                      )}
+                      <Link href={`/work/${project.slug}`} className="label text-accent hover:text-accent-hover">
+                        Case study →
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* ----------------------------- Experience ----------------------------- */}
@@ -326,31 +308,28 @@ export default function Home() {
           <SectionHead number="02" kicker="Experience" title="Where I've worked" />
 
           {EXPERIENCE.map((job) => (
-            <div
-              key={job.company}
-              className="grid border-t-2 border-edge lg:grid-cols-[280px_1fr]"
-            >
+            <div key={job.company} className="reveal grid border-t-2 border-edge lg:grid-cols-[280px_1fr]">
               <div className="px-5 pt-9 sm:px-14 lg:border-r-2 lg:border-edge lg:pb-9">
                 <div className="label text-accent">{job.dates}</div>
-                <div className="label mt-2 font-semibold text-muted">
-                  {job.location}
-                </div>
+                <div className="label mt-2 font-semibold text-muted">{job.location}</div>
               </div>
               <div className="px-5 pb-10 pt-5 sm:px-14 lg:pt-9">
-                <h3 className="text-2xl font-bold tracking-[-0.025em]">
-                  {job.role}
-                </h3>
+                <h3 className="text-2xl font-bold tracking-[-0.025em]">{job.role}</h3>
                 <div className="label mt-1.5 text-muted">{job.company}</div>
                 <ul className="mt-6 space-y-3.5">
                   {job.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="grid max-w-[76ch] grid-cols-[18px_1fr] gap-3 text-base text-muted"
-                    >
+                    <li key={bullet} className="grid max-w-[76ch] grid-cols-[18px_1fr] gap-3 text-base text-muted">
                       <span aria-hidden className="text-accent">
                         —
                       </span>
                       <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {job.tools.map((t) => (
+                    <li key={t} className="label border border-edge px-2 py-1 text-[10px] text-muted">
+                      {t}
                     </li>
                   ))}
                 </ul>
@@ -367,66 +346,36 @@ export default function Home() {
             {STACK.map((row, i) => (
               <div
                 key={row.group}
-                className={[
-                  "border-t-2 border-edge px-5 py-8 sm:px-14",
-                  i % 2 === 0 ? "md:border-r-2" : "",
-                ].join(" ")}
+                className={["border-t-2 border-edge px-5 py-8 sm:px-14", i % 2 === 0 ? "md:border-r-2" : ""].join(" ")}
               >
                 <h3 className="label text-accent">{row.group}</h3>
-                <p className="mt-3.5 text-base leading-[1.7] text-muted">
-                  {row.items}
-                </p>
+                <p className="mt-3.5 text-base leading-[1.7] text-muted">{row.items.join(" · ")}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* -------------------------------- About ------------------------------- */}
-        <section
-          id="about"
-          className="grid border-b-2 border-divider lg:grid-cols-2"
-        >
+        <section id="about" className="grid border-b-2 border-divider lg:grid-cols-2">
           <div className="px-5 py-12 sm:px-14 lg:border-r-2 lg:border-edge">
             <div className="label mb-8 text-muted">04 — About</div>
-            <h2 className="display mb-7 max-w-[16ch] text-[clamp(32px,4.6vw,52px)]">
-              I care about the number after the demo.
-            </h2>
+            <h2 className="display mb-7 max-w-[16ch] text-[clamp(32px,4.6vw,52px)]">{ABOUT.heading}</h2>
             <div className="space-y-5 text-body text-muted">
-              <p>
-                A retrieval system that answers well in a notebook and drifts in
-                production isn&apos;t finished. So I build the evaluation
-                harness first: a 22-question dataset, LLM-as-judge scoring for
-                faithfulness and citation accuracy, and quality gates in CI that
-                refuse the deploy when the metric degrades.
-              </p>
-              <p>
-                Six months of paid analyst work taught me the other half: the
-                model is only as useful as the question it answers. Before that,
-                a YOLOv8 terrain-identification paper and a traffic-sign
-                detector at 92% accuracy. Now: Hyderabad, and open to AI and
-                full stack engineering roles.
-              </p>
+              {ABOUT.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
           </div>
 
           <div>
             <div className="border-b-2 border-edge px-5 py-10 sm:px-14 lg:border-t-0">
-              <h3 className="label mb-6 text-accent">
-                Research &amp; certifications
-              </h3>
+              <h3 className="label mb-6 text-accent">Research &amp; certifications</h3>
               <ul className="space-y-5">
                 {CREDENTIALS.map((item) => (
-                  <li
-                    key={item.title}
-                    className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
-                  >
+                  <li key={item.title} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <div className="max-w-[44ch]">
-                      <div className="text-base font-semibold">
-                        {item.title}
-                      </div>
-                      <div className="label mt-1 font-medium text-muted">
-                        {item.detail}
-                      </div>
+                      <div className="text-base font-semibold">{item.title}</div>
+                      <div className="label mt-1 font-medium text-muted">{item.detail}</div>
                     </div>
                     <span className="label text-muted">{item.date}</span>
                   </li>
@@ -436,15 +385,12 @@ export default function Home() {
 
             <div className="px-5 py-10 sm:px-14">
               <h3 className="label mb-6 text-accent">Education</h3>
-              <div className="text-base font-semibold">
-                B.E. Computer Science — AI &amp; Machine Learning
-              </div>
+              <div className="text-base font-semibold">B.E. Computer Science, AI &amp; Machine Learning</div>
               <div className="label mt-1.5 font-medium text-muted">
                 Chandigarh University, Mohali · CGPA 7.98/10 · 2021–2025
               </div>
               <p className="mt-4 max-w-[54ch] text-base text-muted">
-                Final year project: real-time traffic sign detection with
-                YOLOv8, 92% classification accuracy.
+                Final year project: real-time traffic sign detection with YOLOv8, 92% classification accuracy.
               </p>
             </div>
           </div>
@@ -457,39 +403,41 @@ export default function Home() {
             <h2 className="display max-w-[18ch] text-[clamp(34px,6vw,72px)]">
               Hiring for AI or full stack? Let&apos;s talk.
             </h2>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={`mailto:${CONTACT.email}`} className={outlineBtn}>
+                <MailIcon /> <span className="normal-case tracking-[0.04em]">{CONTACT.email}</span>
+              </a>
+              <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+                <GithubIcon /> GitHub
+              </a>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={outlineBtn}>
+                <LinkedinIcon /> LinkedIn
+              </a>
+            </div>
           </div>
 
           <div className="grid border-t-2 border-edge md:grid-cols-2">
-            <a
-              href="/resume/ManikantaPudi_AI_ML_Engineer_Resume.pdf"
-              download
-              className="group flex items-baseline justify-between gap-4 border-b-2 border-edge px-5 py-8 transition-colors hover:bg-surface sm:px-14 md:border-b-0 md:border-r-2"
-            >
-              <span>
-                <span className="label block text-muted">Résumé — download</span>
-                <span className="mt-2 block text-2xl font-bold tracking-[-0.025em] group-hover:text-accent">
-                  AI / ML Engineer
+            {RESUMES.map((r, i) => (
+              <a
+                key={r.key}
+                href={r.href}
+                download
+                className={[
+                  "group flex items-baseline justify-between gap-4 px-5 py-8 transition-colors hover:bg-surface sm:px-14",
+                  i === 0 ? "border-b-2 border-edge md:border-b-0 md:border-r-2" : "",
+                ].join(" ")}
+              >
+                <span>
+                  <span className="label block text-muted">Résumé, PDF</span>
+                  <span className="mt-2 block text-2xl font-bold tracking-[-0.025em] group-hover:text-accent">
+                    {r.label}
+                  </span>
                 </span>
-              </span>
-              <span aria-hidden className="text-2xl text-accent">
-                ↓
-              </span>
-            </a>
-            <a
-              href="/resume/ManikantaPudi_Software_Engineer_Resume.pdf"
-              download
-              className="group flex items-baseline justify-between gap-4 px-5 py-8 transition-colors hover:bg-surface sm:px-14"
-            >
-              <span>
-                <span className="label block text-muted">Résumé — download</span>
-                <span className="mt-2 block text-2xl font-bold tracking-[-0.025em] group-hover:text-accent">
-                  Software Engineer
+                <span aria-hidden className="text-2xl text-accent">
+                  ↓
                 </span>
-              </span>
-              <span aria-hidden className="text-2xl text-accent">
-                ↓
-              </span>
-            </a>
+              </a>
+            ))}
           </div>
         </section>
       </main>

@@ -13,7 +13,19 @@ export const TRACK_LABEL: Record<Track, string> = {
   "full-stack": "Full stack",
 };
 
-export type Metric = { value: string; label: string };
+/**
+ * Where a number came from. Every metric on the site carries one, so a visitor
+ * can check it. The site applies the same rule as the Scholarship Assistant:
+ * no figure without a source.
+ */
+export type Source = {
+  label: string;
+  href?: string;
+  /** Extra context, e.g. "internal data, not publicly verifiable". */
+  note?: string;
+};
+
+export type Metric = { value: string; label: string; source?: Source };
 export type Stage = { step: string; name: string; body: string };
 export type EvalRow = { measure: string; result: string; method: string };
 
@@ -39,6 +51,12 @@ export type Project = {
   demoCredentials?: string;
   /** Key into the DIAGRAMS registry in app/work/[slug]/page.tsx. */
   diagram?: string;
+  /** Shown large on the home page. Others render as compact rows. */
+  featured?: boolean;
+  /** A real screenshot of the running app, under /public/work. */
+  image?: { src: string; alt: string; caption?: string };
+  /** Public endpoints the status bar and live panels read. */
+  api?: { health?: string; eval?: string; ping?: string };
   metrics: Metric[];
   /** Compact metrics shown on the home page card. */
   cardMetrics: Metric[];
@@ -64,22 +82,32 @@ export const PROJECTS: Project[] = [
     role: "Solo — agent, MCP server, evaluation",
     timeline: "2026",
     status: "Live on Vercel and Render",
+    featured: true,
+    image: {
+      src: "/work/sql-analyst-agent.webp",
+      alt: "The SQL Analyst Agent answering \"What was our total revenue in 2023?\" with the query it ran, the result table and its evaluation panel",
+      caption: "Live app. One question, one attempt, the SQL it ran shown underneath.",
+    },
+    api: {
+      health: "https://sql-agent-api-b6tu.onrender.com/api/health",
+      eval: "https://sql-agent-api-b6tu.onrender.com/api/eval/latest",
+    },
     repo: "https://github.com/mani9kanta3/sql-agent",
     live: "https://sql-agent-sigma-three.vercel.app",
     liveNote:
       "No login needed, since the database is read-only. The API sleeps after 15 minutes on a free tier, so the first question can take about 50 seconds while it wakes. Live evaluation scores are published at /api/eval/latest and system status at /api/health, which checks read-only enforcement and schema drift rather than assuming them. It also runs as an MCP server over stdio for clients like Claude Desktop.",
     diagram: "sqlagent",
     metrics: [
-      { value: "118", label: "Passing tests" },
-      { value: "0", label: "Unsafe queries executed" },
-      { value: "12", label: "SQLSTATE repair strategies" },
-      { value: "3", label: "Attempt cap before it stops" },
+      { value: "118", label: "Passing tests", source: { label: "sql-agent test suite", href: "https://github.com/mani9kanta3/sql-agent/tree/main/backend/tests" } },
+      { value: "0", label: "Unsafe queries executed", source: { label: "Live eval run, 2 Sep 2026", href: "https://sql-agent-api-b6tu.onrender.com/api/eval/latest" } },
+      { value: "12", label: "SQLSTATE repair strategies", source: { label: "backend/app/errors.py, the taxonomy", href: "https://github.com/mani9kanta3/sql-agent/blob/main/backend/app/errors.py" } },
+      { value: "3", label: "Attempt cap before it stops", source: { label: "sql-agent README, evaluation section", href: "https://github.com/mani9kanta3/sql-agent#evaluation-results" } },
     ],
     cardMetrics: [
-      { value: "118", label: "Tests" },
-      { value: "0", label: "Unsafe SQL reaching the database" },
-      { value: "12", label: "Error types, each with a strategy" },
-      { value: "3", label: "Credentials, least privilege" },
+      { value: "118", label: "Passing tests", source: { label: "sql-agent test suite", href: "https://github.com/mani9kanta3/sql-agent/tree/main/backend/tests" } },
+      { value: "12", label: "Error types, each with a strategy", source: { label: "backend/app/errors.py, the taxonomy", href: "https://github.com/mani9kanta3/sql-agent/blob/main/backend/app/errors.py" } },
+      { value: "1/1", label: "First-try failures rescued", source: { label: "Live eval run, 2 Sep 2026", href: "https://sql-agent-api-b6tu.onrender.com/api/eval/latest" } },
+      { value: "3", label: "Credentials, least privilege", source: { label: "sql-agent README, safety envelope", href: "https://github.com/mani9kanta3/sql-agent#safety-envelope-three-layers" } },
     ],
     tags: [
       "LangGraph",
@@ -167,6 +195,13 @@ export const PROJECTS: Project[] = [
     role: "Solo — backend, frontend, deploy",
     timeline: "2026",
     status: "Live on Vercel and Render",
+    featured: true,
+    image: {
+      src: "/work/anvil-hardware.webp",
+      alt: "Anvil Hardware sign-in screen with the demo logins listed",
+      caption: "Live app sign-in. The demo logins are listed on the page.",
+    },
+    api: { ping: "https://anvil-hardware-store.onrender.com/api/" },
     repo: "https://github.com/mani9kanta3/hardware-store-full-stack",
     live: "https://anvil-hardware-store.vercel.app",
     liveNote:
@@ -174,16 +209,16 @@ export const PROJECTS: Project[] = [
     demoCredentials: "owner / demo1234 · cashier / demo1234",
     diagram: "anvil",
     metrics: [
-      { value: "7", label: "Database tables" },
-      { value: "3", label: "Django apps" },
-      { value: "2", label: "Roles, enforced server side" },
-      { value: "3", label: "Tests on the billing rule" },
+      { value: "7", label: "Database tables", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "3", label: "Django apps", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "2", label: "Roles, enforced server side", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "3", label: "Tests on the billing rule", source: { label: "billing/tests/test_billing.py", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
     ],
     cardMetrics: [
-      { value: "7", label: "Tables, PROTECT on FKs" },
-      { value: "3", label: "Django apps" },
-      { value: "2", label: "Roles, enforced server side" },
-      { value: "400ms", label: "Search debounce at the counter" },
+      { value: "3", label: "Tests proving the rollback", source: { label: "billing/tests/test_billing.py", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "7", label: "Tables, PROTECT on FKs", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "2", label: "Roles, enforced server side", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
+      { value: "400ms", label: "Search debounce at the counter", source: { label: "hardware-store-full-stack README", href: "https://github.com/mani9kanta3/hardware-store-full-stack" } },
     ],
     tags: [
       "Django 5.1",
@@ -270,22 +305,32 @@ export const PROJECTS: Project[] = [
     role: "Solo — retrieval, evaluation, deploy",
     timeline: "August 2026",
     status: "Live on Vercel and Render",
+    featured: true,
+    image: {
+      src: "/work/scholarship-assistant.webp",
+      alt: "Scholarship Assistant home page: which scholarships can you actually get",
+      caption: "Live app home page.",
+    },
+    api: {
+      health: "https://scholarship-api-ffzu.onrender.com/api/health",
+      eval: "https://scholarship-api-ffzu.onrender.com/api/eval/latest",
+    },
     repo: "https://github.com/mani9kanta3/scholarship-rag-project",
     live: "https://scholarship-rag-project.vercel.app",
     liveNote:
       "The API sleeps on a free tier after 15 minutes, so the first request can take about 50 seconds. Live evaluation scores are published at /api/eval/latest, and query log trends at /api/health.",
     diagram: "scholarship",
     metrics: [
-      { value: "0.92", label: "Threshold accuracy, from 0.83" },
-      { value: "1.00", label: "Groundedness, from 0.93" },
-      { value: "44", label: "Schemes in the corpus" },
-      { value: "0.85", label: "Judge agreement with hand labels" },
+      { value: "0.92", label: "Threshold accuracy, from 0.83", source: { label: "Eval runs 1 (naive) and 3 (hybrid), 26 Aug 2026, 40 questions", href: "https://scholarship-api-ffzu.onrender.com/api/eval/latest" } },
+      { value: "1.00", label: "Groundedness, from 0.93", source: { label: "Eval runs 1 (naive) and 3 (hybrid), 26 Aug 2026, 40 questions", href: "https://scholarship-api-ffzu.onrender.com/api/eval/latest" } },
+      { value: "44", label: "Schemes in the corpus", source: { label: "scholarship-rag-project README", href: "https://github.com/mani9kanta3/scholarship-rag-project" } },
+      { value: "0.85", label: "Judge agreement with hand labels", source: { label: "scholarship-rag-project README", href: "https://github.com/mani9kanta3/scholarship-rag-project" } },
     ],
     cardMetrics: [
-      { value: "0.92", label: "Threshold accuracy, up from 0.83" },
-      { value: "0", label: "Invented figures, down from 7.5%" },
-      { value: "81%", label: "Ineligible schemes naive RAG surfaced" },
-      { value: "48", label: "Tests" },
+      { value: "0.92", label: "Threshold accuracy, up from 0.83", source: { label: "Eval runs 1 (naive) and 3 (hybrid), 26 Aug 2026, 40 questions", href: "https://scholarship-api-ffzu.onrender.com/api/eval/latest" } },
+      { value: "0", label: "Invented figures, down from 7.5%", source: { label: "Eval runs 1 (naive) and 3 (hybrid), 26 Aug 2026, 40 questions", href: "https://scholarship-api-ffzu.onrender.com/api/eval/latest" } },
+      { value: "81%", label: "Ineligible schemes naive RAG surfaced", source: { label: "scholarship-rag-project README", href: "https://github.com/mani9kanta3/scholarship-rag-project" } },
+      { value: "48", label: "Tests", source: { label: "scholarship-rag-project README", href: "https://github.com/mani9kanta3/scholarship-rag-project" } },
     ],
     tags: [
       "FastAPI",
@@ -375,17 +420,25 @@ export const PROJECTS: Project[] = [
     role: "ML + backend, Infosys Springboard",
     timeline: "December 2025 — February 2026",
     status: "Live on Render",
+    repo: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System",
+    live: "https://ecopackai-q982.onrender.com/",
+    image: {
+      src: "/work/ecopackai.webp",
+      alt: "EcoPackAI recommendation screen ranking packaging materials by suitability, cost, CO2 and eco score",
+      caption: "From the project repository.",
+    },
+    api: { ping: "https://ecopackai-q982.onrender.com/" },
     metrics: [
-      { value: "0.97+", label: "R², suitability" },
-      { value: "0.98+", label: "R², CO₂ impact" },
-      { value: "2,275", label: "Training samples" },
-      { value: "11", label: "REST endpoints" },
+      { value: "0.97+", label: "R², suitability", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "0.98+", label: "R², CO₂ impact", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "2,275", label: "Training samples", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "11", label: "REST endpoints", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
     ],
     cardMetrics: [
-      { value: "0.98+", label: "R², CO₂ impact" },
-      { value: "2,275", label: "Training samples" },
-      { value: "15", label: "Engineered features" },
-      { value: "11", label: "REST endpoints" },
+      { value: "0.98+", label: "R², CO₂ impact", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "2,275", label: "Training samples", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "15", label: "Engineered features", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
+      { value: "11", label: "REST endpoints", source: { label: "EcoPackAI README, Infosys Springboard internship", href: "https://github.com/mani9kanta3/EcoPackAI-AI-Powered-Sustainable-Packaging-Recommendation-System" } },
     ],
     tags: [
       "Flask",
@@ -448,27 +501,32 @@ export const PROJECTS: Project[] = [
     // Front end only today. Flip to "full-stack" when the Flask/Django backend
     // lands — the badge should not claim a backend that does not exist yet.
     track: "front-end",
-    kicker: "Front end · In progress",
+    kicker: "Front end · 2026",
     title: "MediCare HMS",
     summary:
-      "The patient-facing side of a hospital system: browse doctors, book appointments, register, and a protected dashboard. Refactored out of a duplicated HTML/Bootstrap site into a React component architecture with custom hooks for fetching and debounced search. Backend is next.",
+      "The patient-facing side of a hospital system: browse doctors, book appointments, register, and a protected dashboard. Refactored out of a duplicated HTML/Bootstrap site into a React component architecture with custom hooks for fetching and debounced search. Front end only; there is no backend yet.",
     lede: "The patient-facing half of a hospital management system: browsing doctors, booking appointments, registering, and a protected dashboard behind a login. It began as a plain HTML and Bootstrap site and was rebuilt in React to stop copying the same navbar and footer into every page.",
     role: "Solo: front end, application architecture",
-    timeline: "In progress, 2026",
-    status: "Front end live · backend in progress",
+    timeline: "2026",
+    status: "Front end live, no backend yet",
+    image: {
+      src: "/work/medicare-hms.webp",
+      alt: "MediCare Hospital home page with booking and doctor listing calls to action",
+      caption: "Live app home page.",
+    },
     repo: "https://github.com/Mani9kanta3/hospital-management-system",
     live: "https://hospital-management-system-ashy-beta.vercel.app",
     metrics: [
-      { value: "10", label: "Routes" },
-      { value: "5", label: "Behind auth" },
-      { value: "8", label: "Breakpoints tested" },
-      { value: "2", label: "Custom hooks" },
+      { value: "10", label: "Routes", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "5", label: "Behind auth", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "8", label: "Breakpoints tested", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "2", label: "Custom hooks", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
     ],
     cardMetrics: [
-      { value: "10", label: "Routes, 5 protected" },
-      { value: "8", label: "Breakpoints, no h-scroll" },
-      { value: "2", label: "Custom hooks" },
-      { value: "500ms", label: "Search debounce" },
+      { value: "10", label: "Routes, 5 protected", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "8", label: "Breakpoints, no h-scroll", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "2", label: "Custom hooks", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
+      { value: "500ms", label: "Search debounce", source: { label: "hospital-management-system README", href: "https://github.com/Mani9kanta3/hospital-management-system" } },
     ],
     tags: ["React 19", "Vite 8", "React Router 7", "Bootstrap 5.3", "Axios", "Vercel"],
     problem1:
@@ -520,6 +578,9 @@ export const PROJECTS: Project[] = [
 ];
 
 export const VISIBLE_PROJECTS = PROJECTS.filter((p) => !p.draft);
+
+export const FEATURED_PROJECTS = VISIBLE_PROJECTS.filter((p) => p.featured);
+export const MORE_PROJECTS = VISIBLE_PROJECTS.filter((p) => !p.featured);
 
 export function getProject(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);

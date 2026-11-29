@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import { Cite } from "@/components/cite";
+import { RepairReplay } from "@/components/showcase/repair-replay";
+import { EligibilityDemo } from "@/components/showcase/eligibility-demo";
+import { NaiveVsHybrid } from "@/components/showcase/naive-vs-hybrid";
+import { LiveEval } from "@/components/showcase/live-eval";
+import { CONTACT } from "@/lib/profile";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -79,9 +87,11 @@ export default async function CaseStudy({
               {TRACK_LABEL[project.track]}
             </span>
           </div>
-          <h1 className="display mb-7 text-[clamp(44px,9vw,96px)] tracking-[-0.045em]">
-            {project.title}
-          </h1>
+          <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
+            <h1 className="display mb-7 w-fit text-[clamp(44px,9vw,96px)] tracking-[-0.045em]">
+              {project.title}
+            </h1>
+          </ViewTransition>
           <p className="max-w-[64ch] text-lg leading-[1.55] text-muted">
             {project.lede}
           </p>
@@ -151,6 +161,26 @@ export default async function CaseStudy({
           </section>
         )}
 
+        {project.image && (
+          <figure className="border-b-2 border-divider bg-surface">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-edge">
+              <Image
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            {project.image.caption && (
+              <figcaption className="label px-5 py-3 text-[10px] text-muted sm:px-14">
+                {project.image.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+
         {project.metrics.length > 0 && (
           <section className="grid grid-cols-2 border-b-2 border-divider lg:grid-cols-4">
             {project.metrics.map((metric, i) => (
@@ -163,11 +193,18 @@ export default async function CaseStudy({
                   "lg:border-r-2 lg:last:border-r-0",
                 ].join(" ")}
               >
-                <div className="text-[clamp(30px,4.4vw,46px)] font-bold leading-none tracking-[-0.04em] text-accent">
+                <div
+                  className={`text-[clamp(30px,4.4vw,46px)] font-bold leading-none tracking-[-0.04em] ${
+                    i === 0 ? "text-accent" : "text-ink"
+                  }`}
+                >
                   {metric.value}
                 </div>
-                <div className="label mt-3 font-semibold tracking-[0.16em] text-muted">
-                  {metric.label}
+                <div className="mt-3 flex items-start gap-2">
+                  <span className="label font-semibold tracking-[0.16em] text-muted">
+                    {metric.label}
+                  </span>
+                  <Cite source={metric.source} align={i % 2 === 1 ? "right" : "left"} />
                 </div>
               </div>
             ))}
@@ -184,6 +221,16 @@ export default async function CaseStudy({
             <p className="max-w-[64ch]">{project.problem2}</p>
           </div>
         </section>
+
+        {project.slug === "scholarship-assistant" && (
+          <Showcase
+            kicker="Why filter first"
+            title="Same question set, two retrieval designs"
+            body="Toggle between them. The squares are every scheme the retriever handed the model across the test profiles."
+          >
+            <NaiveVsHybrid />
+          </Showcase>
+        )}
 
         {(project.stages.length > 0 || project.diagram) && (
           <section className="border-b-2 border-divider">
@@ -213,6 +260,26 @@ export default async function CaseStudy({
               ))}
             </div>
           </section>
+        )}
+
+        {project.slug === "sql-analyst-agent" && (
+          <Showcase
+            kicker="Replay"
+            title="One question, two failures, one repair loop"
+            body="Question 25 from the published evaluation run, step by step. Each error is routed by its SQLSTATE to its own repair prompt, shown here word for word."
+          >
+            <RepairReplay />
+          </Showcase>
+        )}
+
+        {project.slug === "scholarship-assistant" && (
+          <Showcase
+            kicker="Try it"
+            title="Run the eligibility filter yourself"
+            body="This calls the live API. It is stage one on its own: a SQL query over the extracted rules, with no model in the loop."
+          >
+            <EligibilityDemo />
+          </Showcase>
         )}
 
         {project.evalRows.length > 0 && (
@@ -253,6 +320,17 @@ export default async function CaseStudy({
               </table>
             </div>
           </section>
+        )}
+
+        {project.slug === "sql-analyst-agent" && (
+          <Showcase kicker="Live" title="Straight from the API" body="Read from the project's own eval endpoint, cached here for five minutes.">
+            <LiveEval project="sql" />
+          </Showcase>
+        )}
+        {project.slug === "scholarship-assistant" && (
+          <Showcase kicker="Live" title="Straight from the API" body="Every run the project has published, read from its own eval endpoint and cached here for five minutes.">
+            <LiveEval project="scholarship" />
+          </Showcase>
         )}
 
         {/* Stack + deployment. */}
@@ -302,7 +380,7 @@ export default async function CaseStudy({
           </h2>
           <div className="mt-8 flex flex-wrap gap-6">
             <a
-              href="mailto:pudimanikanta3@gmail.com"
+              href={`mailto:${CONTACT.email}`}
               className="label border-2 border-current px-6 py-4 transition-opacity hover:opacity-75"
             >
               Email me
@@ -318,5 +396,26 @@ export default async function CaseStudy({
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+function Showcase({
+  kicker,
+  title,
+  body,
+  children,
+}: {
+  kicker: string;
+  title: string;
+  body: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="border-b-2 border-divider px-5 py-12 sm:px-14">
+      <div className="label mb-4 text-accent">{kicker}</div>
+      <h2 className="display mb-4 max-w-[24ch] text-[clamp(28px,4vw,44px)]">{title}</h2>
+      <p className="mb-8 max-w-[64ch] text-base text-muted">{body}</p>
+      {children}
+    </section>
   );
 }

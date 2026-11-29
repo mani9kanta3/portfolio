@@ -1,0 +1,18 @@
+/* TEAM */
+Built by: Manikanta Pudi
+Role: AI and full stack engineer
+Contact: pudimanikanta3 [at] gmail.com
+GitHub: https://github.com/Mani9kanta3
+LinkedIn: https://www.linkedin.com/in/manikanta3/
+From: Hyderabad, Telangana, India
+
+/* SITE */
+Standards: HTML, CSS, TypeScript
+Components: Next.js 16, React 19, Tailwind CSS v4
+Type: Archivo
+Hosting: Vercel
+Source: https://github.com/mani9kanta3/portfolio
+Changelog: https://manikanta.tech/changelog
+
+/* THANKS */
+To you, for reading the source of a portfolio. Press ` on the site for a terminal.

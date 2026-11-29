@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { ChromeProvider } from "@/components/chrome/chrome-provider";
+import { getBuildInfo } from "@/lib/build-info";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -33,6 +35,7 @@ export const metadata: Metadata = {
       "AI and full stack engineer in Hyderabad. I build systems and measure them honestly.",
   },
   robots: { index: true, follow: true },
+  authors: [{ name: "Manikanta Pudi", url: "https://manikanta.tech" }],
 };
 
 /**
@@ -60,7 +63,15 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#top"
+          className="label sr-only z-[200] bg-accent px-4 py-3 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <ChromeProvider build={getBuildInfo()}>{children}</ChromeProvider>
+      </body>
     </html>
   );
 }
