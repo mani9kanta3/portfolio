@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { ScrollProgress } from "./scroll-progress";
 import { ThemeToggle } from "./theme-toggle";
 import { CommandIcon, GithubIcon, LinkedinIcon } from "./icons";
 import { useChrome } from "./chrome/chrome-provider";
@@ -17,9 +19,27 @@ const NAV = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const chrome = useChrome();
+  const pathname = usePathname();
+  const [active, setActive] = useState<string | null>(null);
+
+  // Highlight the section in view. Only the home page has these sections.
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const els = NAV.map((n) => document.getElementById(n.href.slice(2))).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+  const current = pathname === "/" ? active : null;
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-divider bg-bg">
+      <ScrollProgress />
       <div className="flex items-center gap-3 px-5 py-4 sm:gap-4 md:gap-6 md:px-14 md:py-[22px] lg:gap-12">
         <Link
           href="/"
@@ -30,15 +50,21 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden gap-8 lg:flex" aria-label="Sections">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="label font-semibold tracking-[0.12em] text-ink transition-colors hover:text-accent"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) => {
+            const on = current === item.href.slice(2);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={on ? "true" : undefined}
+                className={`nav-link label relative font-semibold tracking-[0.12em] transition-colors hover:text-accent ${
+                  on ? "text-accent" : "text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex-1" />

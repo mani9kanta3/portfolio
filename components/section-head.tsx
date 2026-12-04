@@ -9,7 +9,7 @@ export function SectionHead({
   title: string;
 }) {
   return (
-    <div className="px-5 py-12 sm:px-14 sm:py-14">
+    <div className="reveal px-5 py-12 sm:px-14 sm:py-14">
       <div className="label mb-7 text-muted">
         {number} — {kicker}
       </div>

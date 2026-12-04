@@ -279,3 +279,184 @@
 .cite > summary::-webkit-details-marker {
   display: none;
 }
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything here is off under prefers-reduced-motion (see the base
+   layer), and nothing moves layout: only opacity and transform.
+--------------------------------------------------------------------------- */
+
+/* Hero entrance: blocks and headline words rise in, staggered by --d. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter,
+  .word {
+    animation: mk-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* "easy" gets an accent underline drawn in after the headline lands. */
+.hl {
+  position: relative;
+  display: inline-block;
+}
+.hl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.09em;
+  background: var(--accent);
+  transform-origin: left;
+  animation: mk-draw 700ms 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes mk-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Terminal caret and freshly printed log lines. */
+.caret {
+  animation: mk-blink 1s steps(1) infinite;
+}
+@keyframes mk-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.log-line,
+.badge-in {
+  animation: mk-fade 380ms ease-out both;
+}
+@keyframes mk-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* Live ticker. Two identical rows, moved by half their width, loop seamlessly. */
+.ticker-track {
+  animation: mk-marquee 48s linear infinite;
+  will-change: transform;
+}
+@keyframes mk-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Portrait reacts to the pointer through CSS variables set in portrait.tsx. */
+.portrait-grid,
+.portrait-ring,
+.portrait-photo,
+.portrait-cell {
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease;
+}
+.portrait-grid {
+  transform: translate(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -12px));
+}
+.portrait-photo {
+  transform: translate(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px));
+}
+.portrait-ring {
+  transform: translate(calc(4% + var(--px, 0) * -14px), calc(3% + var(--py, 0) * -14px));
+}
+.portrait-cell {
+  opacity: 0;
+  transform: translate(
+    calc(var(--cx, 0px) + var(--px, 0) * -12px),
+    calc(var(--cy, 0px) + var(--py, 0) * -12px)
+  );
+  transition: transform 140ms ease-out, opacity 300ms ease;
+}
+.portrait[data-hover] .portrait-cell {
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-grid,
+  .portrait-photo,
+  .portrait-cell {
+    transform: none;
+  }
+  .portrait-ring {
+    transform: translate(4%, 3%);
+  }
+}
+
+/* Project cards: an accent bar grows down the left edge on hover. */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 1;
+}
+.card:hover::before,
+.card:focus-within::before {
+  transform: scaleY(1);
+}
+.nudge {
+  transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover > .nudge,
+.card:hover .nudge {
+  transform: translateX(5px);
+}
+
+/* Header nav: an underline for the section in view and on hover. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+/* Reading progress under the header, driven by the page scroll. */
+.scroll-progress {
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: mk-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes mk-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* A closed citation popover takes no space, so it can never widen the page. */
+.cite:not([open]) > div {
+  display: none;
+}

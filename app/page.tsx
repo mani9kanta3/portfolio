@@ -7,6 +7,11 @@ import { SectionHead } from "@/components/section-head";
 import { Cite } from "@/components/cite";
 import { CountUp } from "@/components/count-up";
 import { ArrowUpRightIcon, GithubIcon, LinkedinIcon, MailIcon } from "@/components/icons";
+import { HeroLog } from "@/components/live/hero-log";
+import { LiveTicker } from "@/components/live/live-ticker";
+import { LiveBadge } from "@/components/live/live-badge";
+import { Activity } from "@/components/live/activity";
+import { Portrait } from "@/components/live/portrait";
 import { FEATURED_PROJECTS, MORE_PROJECTS, TRACK_LABEL } from "@/lib/projects";
 import {
   ABOUT,
@@ -38,25 +43,30 @@ export default function Home() {
           </div>
 
           <div className="px-5 py-14 sm:px-10 lg:py-[74px] lg:pl-12 lg:pr-14">
-            <div className="mb-8 flex items-center gap-3.5 lg:mb-9">
-              <span className="block h-[9px] w-[9px] bg-accent" />
+            <div className="enter mb-8 flex items-center gap-3.5 lg:mb-9" style={{ "--d": "0ms" } as React.CSSProperties}>
+              <span className="block h-[9px] w-[9px] animate-pulse bg-accent" />
               <span className="label tracking-[0.24em] text-accent">
                 AI &amp; Full Stack Engineer
               </span>
             </div>
 
             <h1 className="display mb-8 max-w-[13ch] text-[clamp(44px,9vw,96px)] tracking-[-0.045em] lg:mb-[34px]">
-              The demo is the easy part.
+              {"The demo is the easy part.".split(" ").map((w, i) => (
+                <span key={i} className="word inline-block" style={{ "--d": `${80 + i * 70}ms` } as React.CSSProperties}>
+                  {i === 4 ? <span className="hl">{w}</span> : w}
+                  {"\u00a0"}
+                </span>
+              ))}
             </h1>
 
-            <p className="max-w-[52ch] text-lg leading-[1.55] text-muted">
+            <p className="enter max-w-[52ch] text-lg leading-[1.55] text-muted" style={{ "--d": "520ms" } as React.CSSProperties}>
               I build AI and full stack systems, then measure them honestly. An
               agent that writes SQL and repairs its own mistakes. An assistant
               that refuses to guess. A billing system that cannot oversell
               stock. All three live, all three tested.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="enter mt-10 flex flex-wrap items-center gap-3" style={{ "--d": "640ms" } as React.CSSProperties}>
               <Link
                 href="#work"
                 className="label border-2 border-ink bg-ink px-6 py-[15px] text-bg transition-colors hover:border-accent hover:bg-accent"
@@ -74,23 +84,35 @@ export default function Home() {
               </a>
             </div>
 
-            <p className="label mt-8 hidden text-[10px] font-semibold tracking-[0.16em] text-muted md:block">
-              Press <kbd className="border border-edge px-1 font-mono">/</kbd> for commands, or{" "}
-              <kbd className="border border-edge px-1 font-mono">`</kbd> for a terminal
-            </p>
+            <div className="enter" style={{ "--d": "760ms" } as React.CSSProperties}>
+              <HeroLog />
+              <p className="label mt-4 hidden text-[10px] font-semibold tracking-[0.16em] text-muted md:block">
+                Press <kbd className="border border-edge px-1 font-mono">/</kbd> for commands, or{" "}
+                <kbd className="border border-edge px-1 font-mono">`</kbd> for a terminal
+              </p>
+            </div>
           </div>
 
           {/* Portrait: an oval on grid paper with one offset ring. Full colour;
               the design system's grayscale rule is for content photography,
               not this portrait. */}
-          <div className="relative flex min-h-[420px] items-center justify-center overflow-hidden border-t-2 border-edge pb-14 lg:min-h-[640px] lg:border-l-2 lg:border-t-0">
-            <div aria-hidden className="grid-paper absolute inset-0" />
-            <div className="relative w-[60%] max-w-[340px]" style={{ aspectRatio: "1 / 1.3" }}>
-              <div
-                aria-hidden
-                className="animate-float absolute -inset-[7%] border-2 border-accent"
-                style={{ borderRadius: "50%", translate: "4% 3%" }}
-              />
+          <Portrait
+            footer={
+              <div className="absolute bottom-0 left-0 right-0 z-[3] flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-2 border-divider bg-bg px-5 py-4 sm:px-7">
+                <span className="label font-semibold tracking-[0.2em] text-muted">
+                  B.E. CSE (AI &amp; ML) · 2025
+                </span>
+                <span className="label flex items-center gap-2 font-semibold tracking-[0.2em] text-accent">
+                  <span aria-hidden className="inline-block h-2 w-2 animate-pulse bg-accent" />
+                  Open to roles
+                </span>
+              </div>
+            }
+          >
+            <div className="portrait-photo relative w-[60%] max-w-[340px]" style={{ aspectRatio: "1 / 1.3" }}>
+              <div aria-hidden className="portrait-ring absolute -inset-[7%]">
+                <div className="animate-float h-full w-full border-2 border-accent" style={{ borderRadius: "50%" }} />
+              </div>
               <div className="absolute inset-0 overflow-hidden bg-surface" style={{ borderRadius: "50%" }}>
                 <Image
                   src="/profile-photo.png"
@@ -102,16 +124,7 @@ export default function Home() {
                 />
               </div>
             </div>
-            <div className="absolute bottom-0 left-0 right-0 z-[3] flex flex-wrap justify-between gap-x-6 gap-y-1 border-t-2 border-divider bg-bg px-5 py-4 sm:px-7">
-              <span className="label font-semibold tracking-[0.2em] text-muted">
-                B.E. CSE (AI &amp; ML) · 2025
-              </span>
-              <span className="label flex items-center gap-2 font-semibold tracking-[0.2em] text-accent">
-                <span aria-hidden className="inline-block h-2 w-2 animate-pulse bg-accent" />
-                Open to roles
-              </span>
-            </div>
-          </div>
+          </Portrait>
         </section>
 
         {/* Headline numbers. Each one carries its source. */}
@@ -120,7 +133,7 @@ export default function Home() {
             <div
               key={stat.label}
               className={[
-                "px-5 py-8 sm:px-8 sm:py-[38px]",
+                "min-w-0 px-5 py-8 sm:px-8 sm:py-[38px]",
                 i % 2 === 0 ? "border-r-2 border-edge" : "",
                 i < 2 ? "border-b-2 border-edge lg:border-b-0" : "",
                 "lg:border-b-0 lg:border-r-2 lg:last:border-r-0",
@@ -139,12 +152,14 @@ export default function Home() {
                 )}
               </div>
               <div className="mt-3 flex items-start gap-2">
-                <span className="label font-semibold tracking-[0.16em] text-muted">{stat.label}</span>
+                <span className="label min-w-0 font-semibold tracking-[0.16em] text-muted [overflow-wrap:anywhere]">{stat.label}</span>
                 <Cite source={stat.source} align={i % 2 === 1 ? "right" : "left"} />
               </div>
             </div>
           ))}
         </section>
+
+        <LiveTicker />
 
         {/* -------------------------------- Work -------------------------------- */}
         <section id="work" className="border-b-2 border-divider">
@@ -155,7 +170,7 @@ export default function Home() {
               key={project.slug}
               id={project.slug}
               data-project
-              className="grid scroll-mt-24 border-t-2 border-edge lg:grid-cols-[1fr_46%]"
+              className="card group/card relative grid scroll-mt-24 border-t-2 border-edge lg:grid-cols-[1fr_46%]"
             >
               <div className="flex flex-col px-5 py-10 sm:px-14 sm:py-12">
                 <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -164,10 +179,11 @@ export default function Home() {
                   </span>
                   <span className="label text-accent">{project.kicker}</span>
                   <span className="label border-2 border-edge px-2 py-1 text-muted">{TRACK_LABEL[project.track]}</span>
+                  <LiveBadge slug={project.slug} />
                 </div>
 
                 <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
-                  <h3 className="display mb-5 w-fit text-[clamp(34px,5vw,56px)]">{project.title}</h3>
+                  <h3 className="display mb-5 w-fit transition-colors duration-300 group-hover/card:text-accent text-[clamp(34px,5vw,56px)]">{project.title}</h3>
                 </ViewTransition>
 
                 <p className="mb-7 max-w-[62ch] text-body text-muted">{project.summary}</p>
@@ -185,7 +201,7 @@ export default function Home() {
                     href={`/work/${project.slug}`}
                     className="label border-2 border-accent bg-accent px-5 py-3 text-on-accent transition-colors hover:border-accent-hover hover:bg-accent-hover"
                   >
-                    Read the case study →
+                    Read the case study <span className="nudge inline-block">→</span>
                   </Link>
                   {project.repo && (
                     <a
@@ -245,7 +261,7 @@ export default function Home() {
                           <CountUp value={metric.value} />
                         </div>
                         <div className="mt-2.5 flex items-start gap-2">
-                          <span className="label font-semibold tracking-[0.14em] text-muted">{metric.label}</span>
+                          <span className="label min-w-0 font-semibold tracking-[0.14em] text-muted [overflow-wrap:anywhere]">{metric.label}</span>
                           <Cite source={metric.source} align={i % 2 === 1 ? "right" : "left"} />
                         </div>
                       </div>
@@ -303,6 +319,8 @@ export default function Home() {
           )}
         </section>
 
+        <Activity />
+
         {/* ----------------------------- Experience ----------------------------- */}
         <section id="experience" className="border-b-2 border-divider">
           <SectionHead number="02" kicker="Experience" title="Where I've worked" />
@@ -346,7 +364,7 @@ export default function Home() {
             {STACK.map((row, i) => (
               <div
                 key={row.group}
-                className={["border-t-2 border-edge px-5 py-8 sm:px-14", i % 2 === 0 ? "md:border-r-2" : ""].join(" ")}
+                className={["reveal border-t-2 border-edge px-5 py-8 sm:px-14", i % 2 === 0 ? "md:border-r-2" : ""].join(" ")}
               >
                 <h3 className="label text-accent">{row.group}</h3>
                 <p className="mt-3.5 text-base leading-[1.7] text-muted">{row.items.join(" · ")}</p>
@@ -357,7 +375,7 @@ export default function Home() {
 
         {/* -------------------------------- About ------------------------------- */}
         <section id="about" className="grid border-b-2 border-divider lg:grid-cols-2">
-          <div className="px-5 py-12 sm:px-14 lg:border-r-2 lg:border-edge">
+          <div className="reveal px-5 py-12 sm:px-14 lg:border-r-2 lg:border-edge">
             <div className="label mb-8 text-muted">04 — About</div>
             <h2 className="display mb-7 max-w-[16ch] text-[clamp(32px,4.6vw,52px)]">{ABOUT.heading}</h2>
             <div className="space-y-5 text-body text-muted">
@@ -398,7 +416,7 @@ export default function Home() {
 
         {/* ------------------------------- Contact ------------------------------ */}
         <section id="contact" className="border-b-2 border-divider">
-          <div className="px-5 py-14 sm:px-14">
+          <div className="reveal px-5 py-14 sm:px-14">
             <div className="label mb-8 text-muted">05 — Contact</div>
             <h2 className="display max-w-[18ch] text-[clamp(34px,6vw,72px)]">
               Hiring for AI or full stack? Let&apos;s talk.

@@ -143,16 +143,25 @@ export function ChromeProvider({
     [pathname, router]
   );
 
-  // One status fetch per visit. The route is cached server-side, so this is
-  // a static file read, never a wait on a sleeping free-tier API.
+  // Status is re-read every minute while the tab is visible. The route is
+  // cached server-side for five minutes, so each read is a cheap cache hit,
+  // never a wait on a sleeping free-tier API.
   useEffect(() => {
     let alive = true;
-    fetch("/api/status")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((s: Status) => alive && setStatus(s))
-      .catch(() => alive && setStatus("error"));
+    const load = () => {
+      if (document.visibilityState !== "visible") return;
+      fetch("/api/status", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((s: Status) => alive && setStatus(s))
+        .catch(() => alive && setStatus((prev) => (typeof prev === "object" ? prev : "error")));
+    };
+    load();
+    const id = window.setInterval(load, 60_000);
+    document.addEventListener("visibilitychange", load);
     return () => {
       alive = false;
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", load);
     };
   }, []);
 

@@ -1,5 +1,16 @@
 [
   {
+    "sha": "bf90038e533605918a9db88012f0a2ef3573e170",
+    "date": "2026-11-29T17:13:57+05:30",
+    "subject": "Make the site interactive, and let every number show its source",
+    "body": [
+      "The site claimed it measured things honestly but gave a visitor no way to check. Every metric now carries a src marker that opens where the figure came from, and the two AI projects show their work live: a step-by-step replay of a real repair loop from the SQL agent's eval run, the scholarship eligibility filter callable from the page, a naive versus hybrid toggle on the measured counts, and eval panels read from each project's own API.",
+      "Project health and eval data come through /api/status, cached for five minutes, so a sleeping free-tier API never slows a page. /api/eligibility proxies the one endpoint that costs no tokens, with validation and a rate limit.",
+      "For the kind of reviewer who opens devtools: a command palette (Ctrl K or /), a read-only terminal (`), keyboard navigation (? lists it), a status bar with service health and the build commit, and a debug grid behind the Konami code. Also a 404 that refuses to guess, a changelog built from git history, a colophon, humans.txt and share images.",
+      "Design fixes from the audit: About rewritten around real work, GitHub and LinkedIn as buttons in the hero, header, mobile menu and footer, one ring around the portrait instead of a solid oval, the stat band reads 0/40 with no duplicate zero, a sun/moon theme button, real screenshots on every project, three featured projects with the rest as compact rows, and one accent number per card instead of four."
+    ]
+  },
+  {
     "sha": "a22ec2c27d1dbe1a57078688f2fde1d457c3df96",
     "date": "2026-09-05T10:45:50+05:30",
     "subject": "Cover all three projects in the hero and the stat band",

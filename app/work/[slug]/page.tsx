@@ -8,6 +8,9 @@ import { EligibilityDemo } from "@/components/showcase/eligibility-demo";
 import { NaiveVsHybrid } from "@/components/showcase/naive-vs-hybrid";
 import { LiveEval } from "@/components/showcase/live-eval";
 import { CONTACT } from "@/lib/profile";
+import { getActivity } from "@/lib/github";
+import { LiveBadge } from "@/components/live/live-badge";
+import { TimeAgo } from "@/components/live/time-ago";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -58,6 +61,9 @@ export default async function CaseStudy({
   if (!project) notFound();
 
   const next = getNextProject(slug);
+  const activity = await getActivity();
+  const lastCommit = activity.commits.find((c) => c.slug === project.slug);
+  const pushedAt = activity.repos.find((r) => r.slug === project.slug)?.pushedAt;
 
   return (
     <>
@@ -98,17 +104,41 @@ export default async function CaseStudy({
         </section>
 
         {/* Facts. */}
-        <section className="grid border-b-2 border-divider sm:grid-cols-3">
+        <section className="grid border-b-2 border-divider sm:grid-cols-2 lg:grid-cols-4">
           {[
             { label: "Role", value: project.role },
             { label: "Timeline", value: project.timeline },
             { label: "Status", value: project.status },
+            {
+              label: "Last commit",
+              value: pushedAt ? (
+                <a
+                  href={lastCommit?.url ?? project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={lastCommit?.message}
+                  className="hover:text-accent"
+                >
+                  <TimeAgo iso={pushedAt} />
+                  {lastCommit && (
+                    <span className="mt-1 block truncate font-mono text-xs font-normal text-muted">
+                      {lastCommit.sha.slice(0, 7)} {lastCommit.message}
+                    </span>
+                  )}
+                </a>
+              ) : (
+                "Not public"
+              ),
+            },
           ].map((fact, i) => (
             <div
               key={fact.label}
               className={[
-                "px-5 py-8 sm:px-8",
-                i < 2 ? "border-b-2 border-edge sm:border-b-0 sm:border-r-2" : "",
+                "min-w-0 px-5 py-8 sm:px-8",
+                i < 3 ? "border-b-2 border-edge lg:border-b-0" : "",
+                i % 2 === 0 ? "sm:border-r-2" : "",
+                i < 3 ? "lg:border-r-2" : "",
+                i === 2 ? "sm:border-b-0" : "",
               ].join(" ")}
             >
               <div className="label text-muted">{fact.label}</div>
@@ -119,7 +149,8 @@ export default async function CaseStudy({
 
         {(project.repo || project.live) && (
           <section className="border-b-2 border-divider px-5 py-6 sm:px-14">
-            <div className="flex flex-wrap gap-6">
+            <div className="flex flex-wrap items-center gap-6">
+              <LiveBadge slug={project.slug} />
               {project.repo && (
                 <a
                   href={project.repo}
@@ -187,7 +218,7 @@ export default async function CaseStudy({
               <div
                 key={metric.label}
                 className={[
-                  "px-5 py-8 sm:px-8 sm:py-9",
+                  "min-w-0 px-5 py-8 sm:px-8 sm:py-9",
                   i % 2 === 0 ? "border-r-2 border-edge" : "",
                   i < 2 ? "border-b-2 border-edge lg:border-b-0" : "",
                   "lg:border-r-2 lg:last:border-r-0",
@@ -201,7 +232,7 @@ export default async function CaseStudy({
                   {metric.value}
                 </div>
                 <div className="mt-3 flex items-start gap-2">
-                  <span className="label font-semibold tracking-[0.16em] text-muted">
+                  <span className="label min-w-0 font-semibold tracking-[0.16em] text-muted [overflow-wrap:anywhere]">
                     {metric.label}
                   </span>
                   <Cite source={metric.source} align={i % 2 === 1 ? "right" : "left"} />
